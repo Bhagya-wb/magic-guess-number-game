@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Magic Guess Number</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .box {
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin-top: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: green;
+        }
+
+        /* SUPER CONFETTI */
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 14px;
+            height: 14px;
+            border-radius: 2px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(120vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🎩 Magic Guess Number</h2>
+
+    <p>Think → ×2 → +10 → ÷2 → −2</p>
+
+    <input type="number" id="finalNum" placeholder="Enter final result">
+    <br><br>
+    <button onclick="reveal()">Reveal</button>
+
+    <div id="result"></div>
+</div>
+
+<!-- 🔊 Sounds -->
+<audio id="bellSound">
+    <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="drumSound">
+    <source src="https://www.soundjay.com/human/sounds/applause-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function reveal() {
+        let finalValue = document.getElementById("finalNum").value;
+        if (finalValue === "") return;
+
+        let original = Number(finalValue) - 3;
+
+        document.getElementById("result").innerHTML =
+            "🎉 Your number is: " + original;
+
+        // play sounds
+        document.getElementById("bellSound").play();
+        document.getElementById("drumSound").play();
+
+        // MULTIPLE CONFETTI BURSTS
+        makeConfetti(120);
+        setTimeout(() => makeConfetti(120), 300);
+        setTimeout(() => makeConfetti(120), 600);
+    }
+
+    function makeConfetti(count) {
+        for (let i = 0; i < count; i++) {
+            let c = document.createElement("div");
+            c.className = "confetti";
+
+            c.style.left = Math.random() * window.innerWidth + "px";
+            c.style.background =
+                "hsl(" + Math.random() * 360 + ",100%,50%)";
+            c.style.animationDuration =
+                (Math.random() * 3 + 2) + "s";
+
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }
+    }
+</script>
+
+</body>
+</html>
